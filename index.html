@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Phishing & Malware Detector</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container glass-panel">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h1>MailGuard AI</h1>
+            <p>Powered by Gemini API to detect phishing, scams, and malware in emails.</p>
+        </header>
+
+        <main>
+            <div class="input-group">
+                <label for="apiKey">
+                    <i class="fa-solid fa-key"></i> Gemini API Key
+                </label>
+                <input type="password" id="apiKey" placeholder="Enter your Gemini API Key..." autocomplete="off">
+                <small class="helper-text">Your key is stored locally in your browser and never sent to our servers.</small>
+            </div>
+
+            <div class="input-group">
+                <label for="emailContent">
+                    <i class="fa-solid fa-envelope-open-text"></i> Email Content
+                </label>
+                <textarea id="emailContent" placeholder="Paste the suspicious email text here..." rows="8"></textarea>
+            </div>
+
+            <button id="analyzeBtn" class="btn-primary">
+                <span class="btn-text">Analyze Email</span>
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <div class="loader hidden"></div>
+            </button>
+
+            <div id="resultsSection" class="results-section hidden">
+                <h2>Analysis Results</h2>
+                
+                <div class="status-card" id="statusCard">
+                    <div class="status-icon" id="statusIcon">
+                        <!-- Icon injected by JS -->
+                    </div>
+                    <div class="status-details">
+                        <h3 id="statusTitle">Analyzing...</h3>
+                        <p id="statusDescription">Please wait while Gemini analyzes the content.</p>
+                    </div>
+                </div>
+
+                <div class="analysis-details">
+                    <h3>Detailed Report</h3>
+                    <div id="markdownOutput" class="markdown-body"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
